@@ -17,19 +17,23 @@ void main(){
 		dado3 = rand() % 20 + 1;
 		dado4 = rand() % 20 + 1;
 		printf("Rodada %d\n", rodada);
-		printf("O que você faz, player 1? (d/a)\n");
+		printf("O que você faz, Player 1? (d/a)\n");
 		scanf(" %c", &resp1);
-		printf("O que você faz, player 2? (d/a)\n");
+		printf("O que você faz, Player 2? (d/a)\n");
 		scanf(" %c", &resp2);
 		if(resp1 == 'd' && resp2 == 'd'){
 			printf("Nada acontece.\n");
 		}else if(resp1 == 'd' && resp2 == 'a'){
-			dano1 = dado1 / 2;
 			if (dado4 <= 10){
 				printf("Player 2 errou o ataque! Você tirou %d no dado.\n", dado4);
-			}else{
+			}else if (dado4 < 20){
+				dano2 = dado1 / 2;
 				p1 = p1 - dano2;
 				printf("Player 2 acertou o ataque, tirando %d no dado! Ele deu %d pontos de HP.\n", dado4, dano2);
+			}else{
+				dano2 = dado1;
+				p1 = p1 - dano2;
+				printf("Player 2 acertou um ataque crítico! Ele deu %d pontos de HP.\n", dano2);
 			}
 			if(p1 < 0){
 			p1 = 0;
@@ -43,9 +47,14 @@ void main(){
 			dano2 = dado2 / 2;
 			if (dado3 <= 10){
 				printf("Player 1 errou o ataque! Tirou %d no dado!\n", dado3);
-			}else{
+			}else if (dado3 < 20){
+				dano2 = dado2 / 2;
 				p2 = p2 - dano1;
 				printf("Player 1 acertou o ataque, tirando %d no dado! Ele deu %d pontos de HP.\n", dado3, dano1);
+			}else{
+				dano1 = dado2;
+				p2 = p2 - dano1;
+				printf("Player 1 acertou um ataque crítico! Ele deu %d pontos de HP.\n", dano1);
 			}
 			if(p1 < 0){
 			p1 = 0;
@@ -58,15 +67,23 @@ void main(){
 		}else{
 		if (dado3 <= 10){
 				printf("Player 1 errou o ataque! Tirou %d no dado!\n", dado3);
-			}else{
+			}else if (dado3 < 20){
 				p2 = p2 - dado1;
 				printf("Player 1 acertou o ataque, tirando %d no dado! Ele deu %d pontos de HP.\n", dado3, dado1);
+			} else{
+				dano1 = dado1 * 2;
+				p2 = p2 - dano1;
+				printf("Player 1 acertou um ataque crítico! Ele deu %d pontos de HP!\n", dano1);
 			}
 		if (dado4 <= 10){
 				printf("Player 2 errou o ataque! Tirou %d no dado!\n", dado4);
-			}else{
+			}else if (dado4 < 20){	
 				p1 = p1 - dado2;
 				printf("Player 2 acertou o ataque, tirando %d no dado! Ele deu %d pontos de HP.\n", dado4, dado2);
+			} else {
+				dano2 = dado2 * 2;
+				p1 = p1 - dano2;
+				printf("Player 2 acertou um ataque crítico! Ele deu %d pontos de HP.\n", dano2);
 			}
 			if(p1 < 0){
 			p1 = 0;
